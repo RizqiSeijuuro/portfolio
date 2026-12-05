@@ -98,7 +98,7 @@
 		// Lightbox gallery.
 			$window.on('load', function() {
 
-				$('#two').poptrox({
+				$('#three, #four').poptrox({
 					caption: function($a) { return $a.next('h3').text(); },
 					overlayColor: '#2c2c2c',
 					overlayOpacity: 0.85,
@@ -113,5 +113,44 @@
 				});
 
 			});
+
+	// Contact form: send with fetch so the visitor stays on the page.
+	// While the Formspree ID is still the placeholder, fall back to the visitor's email app.
+		$(function() {
+
+			var form = document.querySelector('#six form'),
+				status = document.getElementById('form-status'),
+				email = 'rizqiansyah52@gmail.com';
+
+			if (!form || !status) return;
+
+			form.addEventListener('submit', function(e) {
+
+				e.preventDefault();
+
+				if (form.action.indexOf('YOUR_FORM_ID') !== -1) {
+					var data = new FormData(form);
+					location.href = 'mailto:' + email
+						+ '?subject=' + encodeURIComponent('Message from ' + data.get('name'))
+						+ '&body=' + encodeURIComponent(data.get('message') + '\n\n' + data.get('name') + ' <' + data.get('email') + '>');
+					status.textContent = 'Opening your email app…';
+					return;
+				}
+
+				status.textContent = 'Sending…';
+
+				fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+					.then(function(res) {
+						if (!res.ok) throw new Error(res.status);
+						form.reset();
+						status.textContent = 'Message sent. I usually reply within 2 days.';
+					})
+					.catch(function() {
+						status.textContent = 'Message not sent. Email me at ' + email + ' instead.';
+					});
+
+			});
+
+		});
 
 })(jQuery);

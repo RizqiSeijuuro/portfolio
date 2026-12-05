@@ -3219,3 +3219,20 @@ input, select, textarea {
 			}
 
 	}
+/* === Audit patch: about-me (kontras, label ikon, measure, gambar, reduced motion) === */
+body, input, select, textarea { color: #595959; }
+h1, h2, h3, h4, h5, h6, strong, b { color: #2f2f2f; }
+h2, h3, strong, b { font-weight: 600; }
+#main a:not(.button), #main a:not(.button):hover { color: #187a5e !important; }
+#main header p, #main table th { color: #6b6b6b; }
+::placeholder { color: #6b6b6b !important; }
+input[type="text"], input[type="email"], textarea { border: 1px solid #767676; }
+#main p, #main ul:not(.actions):not(.labeled-icons) { max-width: 65ch; }
+.work-item p { font-size: 1em; }
+.image:before { content: none; }
+.image img { outline: 1px solid rgb(0 0 0 / 0.1); outline-offset: -1px; }
+.icon > .label { display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { animation: none !important; transition: none !important; }
+}
+.image.avatar img { height: auto; }

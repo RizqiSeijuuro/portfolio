@@ -10,6 +10,16 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content="Muhammad Rizqiansyah — backend software engineer from Indonesia specializing in Python, FastAPI, data engineering, and LLM integration." />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Muhammad Rizqiansyah" />
+		<meta property="og:title" content="Muhammad Rizqiansyah — Backend Engineer" />
+		<meta property="og:description" content="Backend engineer from Indonesia building data platforms and LLM-powered products. Founder of Novara Studio." />
+		<meta property="og:url" content="https://rizqi.ai.id/about-me/" />
+		<meta property="og:image" content="https://rizqi.ai.id/assets/og.jpg" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="canonical" href="https://rizqi.ai.id/about-me/" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<link rel="icon" href="images/icon.png">
 	</head>
@@ -18,7 +28,7 @@
 		<!-- Header -->
 			<header id="header">
 				<div class="inner">
-					<a href="#" class="image avatar"><img src="images/avatar.jpg" alt="Portrait of Muhammad Rizqiansyah" /></a>
+					<span class="image avatar"><img src="images/avatar.webp" width="256" height="256" alt="Portrait of Muhammad Rizqiansyah" /></span>
 					<h1><strong>I'm Rizqi</strong>, a backend engineer<br />
 					from Indonesia building data platforms<br />
 					and LLM-powered products.</h1>
@@ -251,13 +261,14 @@
 							<div class="col-8 col-12-small">
 								<form method="post" action="https://formspree.io/f/YOUR_FORM_ID">
 									<div class="row gtr-uniform gtr-50">
-										<div class="col-6 col-12-xsmall"><input type="text" name="name" id="name" placeholder="Name" required /></div>
-										<div class="col-6 col-12-xsmall"><input type="email" name="email" id="email" placeholder="Email" required /></div>
-										<div class="col-12"><textarea name="message" id="message" placeholder="Message" rows="4" required></textarea></div>
+										<div class="col-6 col-12-xsmall"><input type="text" name="name" id="name" placeholder="Name" aria-label="Name" autocomplete="name" required /></div>
+										<div class="col-6 col-12-xsmall"><input type="email" name="email" id="email" placeholder="Email" aria-label="Email" autocomplete="email" required /></div>
+										<div class="col-12"><textarea name="message" id="message" placeholder="Message" aria-label="Message" rows="4" required></textarea></div>
 									</div>
 									<ul class="actions">
 										<li><input type="submit" value="Send Message" /></li>
 									</ul>
+									<p id="form-status" role="status" aria-live="polite"></p>
 								</form>
 							</div>
 							<div class="col-4 col-12-small">
