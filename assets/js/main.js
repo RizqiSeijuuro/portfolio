@@ -98,7 +98,7 @@
 		// Lightbox gallery.
 			$window.on('load', function() {
 
-				$('#three, #four').poptrox({
+				$('#three').poptrox({
 					caption: function($a) { return $a.next('h3').text(); },
 					overlayColor: '#2c2c2c',
 					overlayOpacity: 0.85,
@@ -113,6 +113,55 @@
 				});
 
 			});
+
+	// Intro: fullscreen modal, opened from the hero link or the #intro hash.
+		$(function() {
+
+			var dlg = document.getElementById('intro-modal');
+
+			if (!dlg || typeof dlg.showModal !== 'function') return;
+
+			var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+			function show() { if (!dlg.open) dlg.showModal(); }
+
+			function hide() {
+				if (!dlg.open || dlg.classList.contains('is-closing')) return;
+				if (reduce.matches) { dlg.close(); return; }
+				dlg.classList.add('is-closing');
+				window.setTimeout(function() {
+					dlg.close();
+					dlg.classList.remove('is-closing');
+				}, 300);
+			}
+
+			dlg.addEventListener('cancel', function(e) { e.preventDefault(); hide(); });
+
+			document.querySelectorAll('.intro-open').forEach(function(a) {
+				a.addEventListener('click', function(e) {
+					e.preventDefault();
+					history.replaceState(null, '', '#intro');
+					show();
+				});
+			});
+
+			dlg.querySelectorAll('.intro-close, .intro-enter').forEach(function(b) {
+				b.addEventListener('click', hide);
+			});
+
+			dlg.addEventListener('close', function() {
+				if (location.hash === '#intro')
+					history.replaceState(null, '', location.pathname + location.search);
+			});
+
+			window.addEventListener('hashchange', function() {
+				if (location.hash === '#intro') show();
+				else hide();
+			});
+
+			if (location.hash === '#intro') show();
+
+		});
 
 	// Contact form: send with fetch so the visitor stays on the page.
 	// While the Formspree ID is still the placeholder, fall back to the visitor's email app.
