@@ -3296,3 +3296,24 @@ html:has(#intro-modal[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
 	#intro-modal[open], #intro-modal.is-closing[open], #intro-modal .intro-bg, #intro-modal[open] h2, #intro-modal[open] .intro-content > p, #intro-modal[open] .intro-links li, #intro-modal[open] .intro-enter { animation: none; }
 }
+
+/* === Phase 2b: use the width on desktop and tablet === */
+#main p, #main ul:not(.actions):not(.labeled-icons) { max-width: 75ch; }
+#main > section { max-width: 62rem; margin-left: auto; margin-right: auto; }
+@media screen and (min-width: 981px) { #main { max-width: none; } }
+
+#two .job { display: grid; grid-template-areas: "title" "when" "list"; margin: 0 0 2.25em; }
+#two .job:last-child { margin-bottom: 0; }
+#two .job h3 { grid-area: title; margin: 0 0 0.15em; }
+#two .job .when { grid-area: when; margin: 0 0 0.75em; color: #6b6b6b; }
+#two .job ul { grid-area: list; margin: 0; }
+
+@media screen and (min-width: 737px) {
+	#two .job { grid-template-columns: 10rem minmax(0, 1fr); grid-template-areas: "when title" "when list"; column-gap: 2rem; }
+	#two .job .when { margin: 0.4em 0 0; }
+	#two .job h3 { margin-bottom: 0.5em; }
+	#main ul.certs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; max-width: none; }
+	ul.certs li:nth-last-child(-n+2) { border-bottom: 0; }
+	#five .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; }
+	#five .cols > div > h3:first-child { margin-top: 0; }
+}
