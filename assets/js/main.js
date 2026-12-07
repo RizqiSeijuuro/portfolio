@@ -123,7 +123,11 @@
 
 			var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-			function show() { if (!dlg.open) dlg.showModal(); }
+			function show() {
+				if (dlg.open) return;
+				dlg.showModal();
+				try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+			}
 
 			function hide() {
 				if (!dlg.open || dlg.classList.contains('is-closing')) return;
@@ -159,7 +163,11 @@
 				else hide();
 			});
 
-			if (location.hash === '#intro') show();
+			// Open on arrival, once per browser tab session, unless the visitor came for a specific section.
+			var seen = false;
+			try { seen = sessionStorage.getItem('introSeen') === '1'; } catch (e) {}
+
+			if (location.hash === '#intro' || (!location.hash && !seen)) show();
 
 		});
 
