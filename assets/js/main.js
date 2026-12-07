@@ -126,7 +126,6 @@
 			function show() {
 				if (dlg.open) return;
 				dlg.showModal();
-				try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
 			}
 
 			function hide() {
@@ -163,11 +162,8 @@
 				else hide();
 			});
 
-			// Open on arrival, once per browser tab session, unless the visitor came for a specific section.
-			var seen = false;
-			try { seen = sessionStorage.getItem('introSeen') === '1'; } catch (e) {}
-
-			if (location.hash === '#intro' || (!location.hash && !seen)) show();
+			// Open on every page load, unless the visitor arrived at a specific section.
+			if (location.hash === '#intro' || !location.hash) show();
 
 		});
 
