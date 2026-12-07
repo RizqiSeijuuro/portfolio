@@ -3254,3 +3254,28 @@ ul.certs img { flex: none; width: 48px; height: 48px; object-fit: contain; }
 	#header nav.sections { justify-content: center; }
 	#header .hero-links { display: block; }
 }
+
+/* === Intro modal === */
+html:has(#intro-modal[open]) { overflow: hidden; }
+#intro-modal { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #1f1815; color: #fff; overflow: hidden; }
+#intro-modal[open] { display: grid; place-items: center; animation: intro-in 0.35s ease both; }
+#intro-modal .intro-bg { position: absolute; inset: -4%; background: #348cb2 url("../../images/intro-bg.webp") center / cover no-repeat; animation: intro-zoom 28s ease-in-out infinite alternate; }
+#intro-modal .intro-scrim { position: absolute; inset: 0; background: linear-gradient(rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.4) 45%, rgb(0 0 0 / 0.75)); }
+#intro-modal .intro-content { position: relative; box-sizing: border-box; width: 100%; max-width: 42rem; max-height: 100%; overflow-y: auto; padding: 2rem 1.5rem; text-align: center; }
+#intro-modal h2 { margin: 0 0 0.35em; color: #fff; font-size: clamp(2rem, 7vw, 3.5rem); font-weight: 600; line-height: 1.15; }
+#intro-modal p { margin: 0.3em 0; color: #fff; font-size: 1.15rem; }
+#intro-modal p a { color: #fff; border-bottom: 1px dotted rgb(255 255 255 / 0.8); }
+#intro-modal .intro-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 1.75rem 0; padding: 0; list-style: none; }
+#intro-modal .intro-links li { padding: 0; }
+#intro-modal .intro-links a { display: grid; place-items: center; width: clamp(2.25rem, 12vw, 3rem); aspect-ratio: 1; border: 2px solid #fff; border-radius: 50%; color: #fff; font-size: 1.1rem; transition: background-color 0.2s; }
+#intro-modal .intro-links a:hover { background: rgb(255 255 255 / 0.2); }
+#intro-modal .intro-enter { height: auto; padding: 0.85em 1.75em; border: 0; border-radius: 4px; background: transparent; box-shadow: inset 0 0 0 2px #fff; color: #fff; font-family: inherit; font-size: 1.05rem; font-weight: 600; letter-spacing: normal; text-transform: none; line-height: 1.4; cursor: pointer; }
+#intro-modal .intro-enter:hover { background: rgb(255 255 255 / 0.2); }
+#intro-modal .intro-close { all: unset; position: absolute; top: 1rem; right: 1rem; box-sizing: border-box; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; color: #fff; font-size: 2.25rem; line-height: 1; cursor: pointer; }
+#intro-modal .intro-close:hover { background: rgb(255 255 255 / 0.2); }
+#intro-modal :is(a, button):focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@keyframes intro-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes intro-zoom { from { transform: scale(1); } to { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) {
+	#intro-modal[open], #intro-modal .intro-bg { animation: none; }
+}

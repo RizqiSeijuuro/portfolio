@@ -114,6 +114,41 @@
 
 			});
 
+	// Intro: fullscreen modal, opened from the hero link or the #intro hash.
+		$(function() {
+
+			var dlg = document.getElementById('intro-modal');
+
+			if (!dlg || typeof dlg.showModal !== 'function') return;
+
+			function show() { if (!dlg.open) dlg.showModal(); }
+
+			document.querySelectorAll('.intro-open').forEach(function(a) {
+				a.addEventListener('click', function(e) {
+					e.preventDefault();
+					history.replaceState(null, '', '#intro');
+					show();
+				});
+			});
+
+			dlg.querySelectorAll('.intro-close, .intro-enter').forEach(function(b) {
+				b.addEventListener('click', function() { dlg.close(); });
+			});
+
+			dlg.addEventListener('close', function() {
+				if (location.hash === '#intro')
+					history.replaceState(null, '', location.pathname + location.search);
+			});
+
+			window.addEventListener('hashchange', function() {
+				if (location.hash === '#intro') show();
+				else if (dlg.open) dlg.close();
+			});
+
+			if (location.hash === '#intro') show();
+
+		});
+
 	// Contact form: send with fetch so the visitor stays on the page.
 	// While the Formspree ID is still the placeholder, fall back to the visitor's email app.
 		$(function() {
